@@ -1,7 +1,7 @@
 package com.newmes.springai;
 
 import ch.qos.logback.classic.LoggerContext;
-import com.newmes.springai.service.SimpleChatService;
+import com.newmes.springai.service.ChatService;
 import org.slf4j.LoggerFactory;
 import org.springframework.ai.chat.client.advisor.MessageChatMemoryAdvisor;
 import org.springframework.ai.chat.client.advisor.SimpleLoggerAdvisor;
@@ -10,7 +10,6 @@ import org.springframework.ai.chat.memory.MessageWindowChatMemory;
 import org.springframework.ai.chat.prompt.Prompt;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.CommandLineRunner;
-import org.springframework.boot.autoconfigure.condition.ConditionalOnProperties;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -37,7 +36,7 @@ public class SimpleChatConfig {
 
     @ConditionalOnProperty(prefix="spring.application", name="cli", havingValue="true")
     @Bean
-    public CommandLineRunner cli(@Value("${spring.application.name}") String applicationName, SimpleChatService simpleChatService){
+    public CommandLineRunner cli(@Value("${spring.application.name}") String applicationName, ChatService simpleChatService){
         return args -> {
             LoggerContext context = (LoggerContext) LoggerFactory.getILoggerFactory();
             context.getLogger("ROOT").detachAppender("CONSOLE");
